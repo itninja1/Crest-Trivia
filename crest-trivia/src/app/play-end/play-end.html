@@ -1,0 +1,17 @@
+<div class="mainComponent">
+  <div class="timesUp">
+    <div class="timesText">TIMES UP!!</div>
+    <div class="divider">
+      <div class="scoreRow">
+        <span class="label">Score:</span>
+        <span class="score">{{ score }}</span>
+      </div>
+      <div class="nameRow">
+        <span class="label">Name:</span>
+        <input type="text" class="nameInput" value="sampleuser" />
+      </div>
+      <button class="okBtn">OK</button>
+    </div>
+  </div>
+  <button class="playAgain" (click)="onPlayClick()">PLAY AGAIN</button>
+</div>

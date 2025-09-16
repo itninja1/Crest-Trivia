@@ -1,0 +1,53 @@
+.image-choice-guess {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+}
+
+.crestView {
+  display: grid;
+  place-items: center;
+  padding: 16px 8px 24px;
+}
+.crestView img {
+  width: min(260px, 60%);
+  height: auto;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #e7e7e7;
+  margin: 8px 0 16px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.optionBtn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: #e9f2fb;
+  color: #123;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s ease, background-color 0.15s ease;
+}
+.optionBtn:active {
+  transform: scale(0.99);
+}
+.optionBtn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.optionBtn.correct {
+  background: #b5f1c6;
+}
+.optionBtn.wrong {
+  background: #ffc7c7;
+}

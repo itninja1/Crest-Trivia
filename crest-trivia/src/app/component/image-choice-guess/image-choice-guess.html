@@ -1,0 +1,20 @@
+<div class="image-choice-guess">
+  <div class="crestView">
+    <img [src]="question?.svgUrl" alt="club crest" />
+  </div>
+
+  <hr class="divider" />
+
+  <div class="options">
+    <button
+      *ngFor="let choice of question?.choices; index as i"
+      class="optionBtn"
+      [class.correct]="state === 'answered' && i === question.answerIndex"
+      [class.wrong]="state === 'answered' && i === selectedIndex && i !== question.answerIndex"
+      [disabled]="state !== 'idle'"
+      (click)="onSelect(i)"
+    >
+      {{ choice }}
+    </button>
+  </div>
+</div>
