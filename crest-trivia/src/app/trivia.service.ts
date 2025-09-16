@@ -1,0 +1,62 @@
+import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
+import Settings from "../interfaces/settings";
+import { HttpClient } from "@angular/common/http";
+import Score from "../interfaces/score";
+
+@Injectable({
+    providedIn: "root",
+})
+export class TriviaService {
+    private settingsSource = new BehaviorSubject<Settings>(this.initializeSettings());
+    settings = this.settingsSource.asObservable();
+
+    private highscoresSource = new BehaviorSubject<Score[]>(this.initializeScores());
+    highscores = this.highscoresSource.asObservable();
+
+    private soundActiveSource = new BehaviorSubject<boolean>(true);
+    soundActive = this.soundActiveSource.asObservable();
+
+    constructor(private http: HttpClient) {}
+
+    private initializeSettings(): Settings{
+        let settings = localStorage.getItem("settings")
+        return settings ? JSON.parse(settings) : {
+            "competition": "ALL",
+            "sfx": 100,
+            "music": 100,
+        }
+    }
+
+    private initializeScores(): Score[]{
+        let scores = localStorage.getItem("highscores");
+        return scores ? JSON.parse(scores) : []
+    }
+
+    updateSettings(settings: Settings){
+        localStorage.setItem("settings", JSON.stringify(settings))
+        this.settingsSource.next(settings)
+    }
+
+    updateScores(score: Score){
+        let scores = localStorage.getItem("highscores");
+        let scoreArray : Score[] = scores ? JSON.parse(scores) : []
+        if(scoreArray.length < 5){
+            scoreArray.push(score);
+        } else if(scoreArray[4].points < score.points){
+            scoreArray[4] = score
+        }
+        scoreArray.sort((a,b)=>b.points - a.points)
+        localStorage.setItem("highscores", JSON.stringify(score))
+        this.highscoresSource.next(scoreArray);
+
+        let currSettings = this.settingsSource.getValue();
+        let newSettings = {...currSettings, name : score.name};
+        this.updateSettings(newSettings);
+    
+    }
+
+    toggleSound(){
+        this.soundActiveSource.next(!this.soundActiveSource.getValue());
+    }
+}
