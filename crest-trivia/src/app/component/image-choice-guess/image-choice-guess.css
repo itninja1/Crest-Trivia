@@ -11,7 +11,7 @@
   padding: 16px 8px 24px;
 }
 .crestView img {
-  width: min(260px, 60%);
+  width: min(200px, 60%);
   height: auto;
 }
 

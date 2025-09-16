@@ -1,0 +1,14 @@
+{
+  "/api": {
+    "target": "https://api.football-data.org/v4",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "headers": {
+      "X-Auth-Token": "1790b8bb6c134a58ab79897f707e9563"
+    },
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

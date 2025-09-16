@@ -24,9 +24,10 @@ export class TriviaService {
     return settings
       ? JSON.parse(settings)
       : {
-          competition: 'ALL',
+          competition: 'PL',
           sfx: 100,
           music: 100,
+          name: '',
         };
   }
 
@@ -49,15 +50,48 @@ export class TriviaService {
       scoreArray[4] = score;
     }
     scoreArray.sort((a, b) => b.points - a.points);
-    localStorage.setItem('highscores', JSON.stringify(score));
+    localStorage.setItem('highscores', JSON.stringify(scoreArray));
     this.highscoresSource.next(scoreArray);
 
+    this.saveLastUsedName(score.name);
+  }
+
+  saveLastUsedName(name: string) {
     let currSettings = this.settingsSource.getValue();
-    let newSettings = { ...currSettings, name: score.name };
+    let newSettings = { ...currSettings, name: name };
     this.updateSettings(newSettings);
+  }
+
+  getLastUsedName(): string {
+    let currSettings = this.settingsSource.getValue();
+    return currSettings.name || '';
   }
 
   toggleSound() {
     this.soundActiveSource.next(!this.soundActiveSource.getValue());
   }
+}
+
+export function getLeague() {
+  let settings = localStorage.getItem('settings');
+  if (settings) {
+    const parsedSettings = JSON.parse(settings);
+    return parsedSettings.competition;
+  }
+  return 'PL';
+}
+
+export function getName() {
+  let settings = localStorage.getItem('settings');
+  if (settings) {
+    const parsedSettings = JSON.parse(settings);
+    return parsedSettings.name;
+  }
+  return '';
+}
+
+export function updateScore(name: string, points: number) {
+  const score: Score = { name, points };
+  const service = new TriviaService(null as any);
+  service.updateScores(score);
 }
