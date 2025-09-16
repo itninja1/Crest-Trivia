@@ -1,0 +1,52 @@
+button:hover{
+    cursor: pointer;
+}
+.bar {
+    width: 99vw;
+    height: 15vh;
+    display: flex;
+    flex-direction: row;
+    margin-left: 0%;
+    margin-right: 0%;
+    margin-bottom: 2%;
+}
+
+.element {
+    width: 33%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+.homebutton {
+    justify-content: left;
+    align-items: center;
+}
+
+.title {
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    background-color: green;
+}
+
+.volumebutton {
+    justify-content: right;
+    align-items: center;
+}
+
+.volumebutton img{
+    height: 80%;
+    width: auto;
+}
+.volumebutton img:hover{
+    cursor: pointer;
+}
+
+.homebutton img{
+    height: 80%;
+    width: auto;
+}
+.homebutton img:hover{
+    cursor: pointer;
+}

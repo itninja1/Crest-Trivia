@@ -1,0 +1,17 @@
+<div class="bar">
+    <div class="element homebutton">
+        <img *ngIf="home" src="../../assets/home.svg" alt="home button">
+    </div>
+    <div class="element title">
+        <img *ngIf="imgSrc; else textTitle" [src]="imgSrc" [alt]="text">
+        <ng-template #textTitle>
+            <span>{{text}}</span>
+        </ng-template>
+    </div>
+    <div class="element volumebutton">
+        <img *ngIf="volume; else volumeMute" src="assets/volume-on.svg" alt="volumeOn">
+        <ng-template #volumeMute>
+            <img src="assets/volume-x.svg" alt="volumeOff">
+        </ng-template>
+    </div>
+</div>
