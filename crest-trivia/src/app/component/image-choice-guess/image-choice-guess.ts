@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { GuessQuestion } from '../../models/guess-question.model';
+import { GuessQuestion } from '../../../interfaces/guess-question';
 import { CommonModule } from '@angular/common';
 
 @Component({
