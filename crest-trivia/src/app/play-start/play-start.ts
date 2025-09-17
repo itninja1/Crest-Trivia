@@ -1,10 +1,11 @@
 import { Component, Input, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-import { GuessQuestion } from '../../interfaces/guess-question';
-import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
-import { CommonModule } from '@angular/common';
 import { initializeTeamsData, getCachedTeams } from '../services/game-logic';
 import { Topbar } from '../topbar/topbar';
+import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
+import { CommonModule } from '@angular/common';
+import { GuessQuestion } from '../../interfaces/guess-question';
+
 
 @Component({
   selector: 'app-play-start',

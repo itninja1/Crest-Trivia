@@ -30,6 +30,11 @@ button:hover{
     background-color: green;
 }
 
+.title img{
+    height: 80%;
+    width: auto;
+}
+
 .volumebutton {
     justify-content: right;
     align-items: center;

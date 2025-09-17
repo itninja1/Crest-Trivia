@@ -7,6 +7,7 @@ import Score from '../../interfaces/score';
 @Injectable({
   providedIn: 'root',
 })
+
 export class TriviaService {
   private settingsSource = new BehaviorSubject<Settings>(this.initializeSettings());
   settings = this.settingsSource.asObservable();
@@ -17,6 +18,16 @@ export class TriviaService {
   private soundActiveSource = new BehaviorSubject<boolean>(true);
   soundActive = this.soundActiveSource.asObservable();
 
+  private competitionOptionSource = new BehaviorSubject<CompetitionOption[]>(
+    [{code: "ALL", name: "All Leagues"}, {code: "WC", name: "World Cup"},
+    {code: "CL", name: "UEFA Champions League"}, {code: "BL1", name: "Bundesliga"}, 
+    {code: "DED", name: "Eredivise"}, {code: "BSA", name: "Brasileiro Série A"},
+    {code: "PD", name: "La Liga"}, {code: "FL1", name: "Ligue 1"}, {code: "ELC", name: "EFL Championship"},
+    {code: "PPL", name: "Primeira Liga"}, {code: "EC", name: "European Championship" }, 
+    {code: "SA", name: "Serie A"}, {code: "PL", name: "Premier League"}])
+  
+  competitionOptions = this.competitionOptionSource.asObservable();
+
   constructor(private http: HttpClient) {}
 
   private initializeSettings(): Settings {
@@ -24,7 +35,10 @@ export class TriviaService {
     return settings
       ? JSON.parse(settings)
       : {
-          competition: 'PL',
+          competition: {
+            code: 'ALL',
+            name: "All Leagues"},
+
           sfx: 100,
           music: 100,
           name: '',
