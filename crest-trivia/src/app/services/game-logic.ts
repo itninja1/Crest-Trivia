@@ -1,33 +1,5 @@
 import { getLeague } from './trivia.service';
 
-export function getLeagueNameFromId(id: string): string {
-  switch (id) {
-    case 'CL':
-      return 'UEFA CHAMPIONS LEAGUE';
-    case 'BL1':
-      return 'BUNDESLIGA';
-    case 'BSA':
-      return 'CAMPEONATO BRASILEIRO SÉRIE A';
-    case 'PD':
-      return 'PRIMERA DIVISION';
-    case 'FL1':
-      return 'LIGUE 1';
-    case 'ELC':
-      return 'CHAMPIONSHIP';
-    case 'PPL':
-      return 'PRIMEIRA LIGA';
-    case 'EC':
-      return 'EUROPEAN CHAMPIONSHIP';
-    case 'SA':
-      return 'SERIE A';
-    case 'PL':
-      return 'PREMIER LEAGUE';
-    case 'ALL':
-      return 'ALL LEAGUES';
-    default:
-      return 'UNKNOWN LEAGUE';
-  }
-}
 
 let cachedTeams: any[] = [];
 let currentLeagueId: string = '';

@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { TimeButton } from '../component/time-button/time-button';
 import { Topbar } from '../topbar/topbar';
-import { getLeague } from '../services/trivia.service';
-import { getLeagueNameFromId } from '../services/game-logic';
+import { getLeagueNameFromId } from '../services/trivia.service';
 
 @Component({
   selector: 'app-play-set-time',
@@ -18,7 +17,7 @@ export class PlaySetTime {
   constructor(private router: Router) {}
 
   ngOnInit() {
-    this.leagueId = getLeagueNameFromId(getLeague());
+    this.leagueId = getLeagueNameFromId();
   }
 
   onStartGame() {
@@ -32,6 +31,6 @@ export class PlaySetTime {
   }
 
   onSettingsClick() {
-    console.log('Settings clicked');
+    this.router.navigate(['/settings']);
   }
 }

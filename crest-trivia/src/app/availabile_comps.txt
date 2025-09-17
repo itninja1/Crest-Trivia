@@ -1,7 +1,6 @@
  | WC | FIFA World Cup
  | CL | UEFA Champions League
  | BL1 | Bundesliga
- | DED | Eredivisie
  | BSA | Campeonato Brasileiro Série A
  | PD | Primera Division
  | FL1 | Ligue 1

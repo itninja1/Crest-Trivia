@@ -4,10 +4,25 @@ import Settings from '../../interfaces/settings';
 import { HttpClient } from '@angular/common/http';
 import Score from '../../interfaces/score';
 
+const COMPETITION_OPTIONS = [
+  { code: 'ALL', name: 'All Leagues' },
+  { code: 'WC', name: 'World Cup' },
+  { code: 'CL', name: 'UEFA Champions League' },
+  { code: 'BL1', name: 'Bundesliga' },
+  { code: 'DED', name: 'Eredivise' },
+  { code: 'BSA', name: 'Brasileiro Série A' },
+  { code: 'PD', name: 'La Liga' },
+  { code: 'FL1', name: 'Ligue 1' },
+  { code: 'ELC', name: 'EFL Championship' },
+  { code: 'PPL', name: 'Primeira Liga' },
+  { code: 'EC', name: 'European Championship' },
+  { code: 'SA', name: 'Serie A' },
+  { code: 'PL', name: 'Premier League' },
+];
+
 @Injectable({
   providedIn: 'root',
 })
-
 export class TriviaService {
   private settingsSource = new BehaviorSubject<Settings>(this.initializeSettings());
   settings = this.settingsSource.asObservable();
@@ -18,14 +33,8 @@ export class TriviaService {
   private soundActiveSource = new BehaviorSubject<boolean>(true);
   soundActive = this.soundActiveSource.asObservable();
 
-  private competitionOptionSource = new BehaviorSubject<CompetitionOption[]>(
-    [{code: "ALL", name: "All Leagues"}, {code: "WC", name: "World Cup"},
-    {code: "CL", name: "UEFA Champions League"}, {code: "BL1", name: "Bundesliga"}, 
-    {code: "DED", name: "Eredivise"}, {code: "BSA", name: "Brasileiro Série A"},
-    {code: "PD", name: "La Liga"}, {code: "FL1", name: "Ligue 1"}, {code: "ELC", name: "EFL Championship"},
-    {code: "PPL", name: "Primeira Liga"}, {code: "EC", name: "European Championship" }, 
-    {code: "SA", name: "Serie A"}, {code: "PL", name: "Premier League"}])
-  
+  private competitionOptionSource = new BehaviorSubject<CompetitionOption[]>(COMPETITION_OPTIONS);
+
   competitionOptions = this.competitionOptionSource.asObservable();
 
   constructor(private http: HttpClient) {}
@@ -37,7 +46,8 @@ export class TriviaService {
       : {
           competition: {
             code: 'ALL',
-            name: "All Leagues"},
+            name: 'All Leagues',
+          },
 
           sfx: 100,
           music: 100,
@@ -90,7 +100,8 @@ export function getLeague() {
   let settings = localStorage.getItem('settings');
   if (settings) {
     const parsedSettings = JSON.parse(settings);
-    return parsedSettings.competition;
+    console.log(parsedSettings.competition.code);
+    return parsedSettings.competition.code;
   }
   return 'PL';
 }
@@ -108,4 +119,16 @@ export function updateScore(name: string, points: number) {
   const score: Score = { name, points };
   const service = new TriviaService(null as any);
   service.updateScores(score);
+}
+
+export function getLeagueNameFromId(): string {
+  let settings = localStorage.getItem('settings');
+  if (settings) {
+    const parsedSettings = JSON.parse(settings);
+    const competitionCode = parsedSettings.competition?.code || parsedSettings.competition;
+
+    const competition = COMPETITION_OPTIONS.find((comp) => comp.code === competitionCode);
+    return competition ? competition.name : 'UNKNOWN LEAGUE';
+  }
+  return 'Premier League';
 }

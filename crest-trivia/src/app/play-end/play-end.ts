@@ -3,10 +3,11 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { updateScore, getName } from '../services/trivia.service';
 import { Topbar } from '../topbar/topbar';
+import { CommonModule, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-play-end',
-  imports: [FormsModule, Topbar],
+  imports: [FormsModule, Topbar, CommonModule],
   templateUrl: './play-end.html',
   styleUrl: './play-end.css',
 })

@@ -1,9 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { PlaySetTime } from './play-set-time/play-set-time';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, PlaySetTime],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
