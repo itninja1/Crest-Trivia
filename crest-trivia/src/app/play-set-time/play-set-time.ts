@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { TimeButton } from '../component/time-button/time-button';
 import { Topbar } from '../topbar/topbar';
-import { getLeagueNameFromId } from '../services/trivia.service';
+import { TriviaService } from '../services/trivia.service';
 import { SoundService } from '../services/sound.service';
 
 @Component({
@@ -13,12 +13,12 @@ import { SoundService } from '../services/sound.service';
 })
 export class PlaySetTime {
   selectedTime: number = 15;
-  leagueId: string = '';
+  leagueName: string = '';
   pageTitle: string = 'PLAY';
-  constructor(private router: Router, private soundService: SoundService) {}
+  constructor(private router: Router, private soundService: SoundService, private triviaService: TriviaService) {}
 
   ngOnInit() {
-    this.leagueId = getLeagueNameFromId();
+    this.leagueName = this.triviaService.getLeagueName();
   }
 
   onStartGame() {
