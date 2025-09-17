@@ -1,24 +1,39 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { updateScore, getName } from '../services/trivia.service';
+import { Topbar } from '../topbar/topbar';
 
 @Component({
   selector: 'app-play-end',
-  imports: [],
+  imports: [FormsModule, Topbar],
   templateUrl: './play-end.html',
   styleUrl: './play-end.css',
 })
 export class PlayEnd implements OnInit {
   @Input() score: number = 0;
+  name: string = '';
+  isOkButtonDisabled: boolean = false;
+  pageTitle: string = 'Game Over';
 
   constructor(private router: Router, private route: ActivatedRoute) {}
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       this.score = +params['score'] || 0;
+      this.name = getName();
+      this.isOkButtonDisabled = false;
     });
   }
 
   onPlayClick() {
     this.router.navigate(['/play-set-time']);
+  }
+
+  onOkClick() {
+    if (this.name.trim() && !this.isOkButtonDisabled) {
+      updateScore(this.name.trim(), this.score);
+      this.isOkButtonDisabled = true;
+    }
   }
 }

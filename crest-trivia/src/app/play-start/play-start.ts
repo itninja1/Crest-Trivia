@@ -1,26 +1,27 @@
 import { Component, Input, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-//import { GuessQuestion } from '../models/guess-question.model';
+import { initializeTeamsData, getCachedTeams } from '../services/game-logic';
+import { Topbar } from '../topbar/topbar';
 import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
 import { CommonModule } from '@angular/common';
 import { GuessQuestion } from '../../interfaces/guess-question';
 
+
 @Component({
   selector: 'app-play-start',
-  imports: [CommonModule, ImageChoiceGuess],
+  imports: [CommonModule, ImageChoiceGuess, Topbar],
   templateUrl: './play-start.html',
   styleUrl: './play-start.css',
 })
 export class PlayStart implements OnInit, OnDestroy {
   @Input() timer: number = 0;
-  @Input() leagueId: string = 'PL';
 
   question!: GuessQuestion;
   score: number = 0;
   secondsLeft: number = 0;
   private timerId?: any;
-
-  //100 pts - for each 1/2 second on answerign question -10 pts capped at max 25;
+  pageTitle: string = 'PLAY';
+  secondsElapsed: number = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -29,13 +30,13 @@ export class PlayStart implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.route.queryParams.subscribe((params) => {
+    this.route.queryParams.subscribe(async (params) => {
       this.timer = +params['timer'] || 60;
-      this.leagueId = params['leagueId'] || 'PL';
       this.secondsLeft = this.timer;
+      await initializeTeamsData();
       this.loadNext();
       this.startTimer();
-      console.log('PlayStart initialized with timer:', this.timer, 'and leagueId:', this.leagueId);
+      console.log('PlayStart initialized with timer:', this.timer);
     });
   }
 
@@ -46,7 +47,8 @@ export class PlayStart implements OnInit, OnDestroy {
   }
 
   onAnswered(e: { correct: boolean; selectedIndex: number }) {
-    if (e.correct) this.score += 10;
+    let scoreWElapsed = 20 * this.secondsElapsed;
+    if (e.correct) this.score += 160 - (scoreWElapsed < 140 ? scoreWElapsed : 140);
     setTimeout(() => this.loadNext(), 520);
   }
   private loadNext() {
@@ -58,6 +60,7 @@ export class PlayStart implements OnInit, OnDestroy {
     this.timerId = setInterval(() => {
       if (this.secondsLeft > 0) {
         this.secondsLeft--;
+        this.secondsElapsed++;
         this.cdr.detectChanges();
       } else {
         clearInterval(this.timerId);
@@ -67,19 +70,44 @@ export class PlayStart implements OnInit, OnDestroy {
   }
 
   private nextQuestion(): GuessQuestion {
-    const sampleQuestions: GuessQuestion[] = [
-      {
-        svgUrl: 'https://crests.football-data.org/758.svg',
-        choices: ['Manchester United', 'Manchester City', 'Liverpool', 'Chelsea'],
-        answerIndex: 0,
-      },
-      {
-        svgUrl: 'https://crests.football-data.org/759.svg',
-        choices: ['Arsenal', 'Chelsea', 'Tottenham', 'West Ham'],
-        answerIndex: 1,
-      },
-    ];
-    return sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)];
+    const teams = getCachedTeams();
+    this.secondsElapsed = 0;
+    console.log('Teams data:', teams);
+
+    if (!teams || teams.length < 4) {
+      console.warn('Not enough teams data, using sample questions');
+      const sampleQuestions: GuessQuestion[] = [
+        {
+          svgUrl: 'https://crests.football-data.org/758.svg',
+          choices: ['Manchester United', 'Manchester City', 'Liverpool', 'Chelsea'],
+          answerIndex: 0,
+        },
+        {
+          svgUrl: 'https://crests.football-data.org/759.svg',
+          choices: ['Arsenal', 'Chelsea', 'Tottenham', 'West Ham'],
+          answerIndex: 1,
+        },
+      ];
+      return sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)];
+    }
+
+    const correctTeam = teams[Math.floor(Math.random() * teams.length)];
+    const wrongTeams = teams
+      .filter((team) => team.id !== correctTeam.id)
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 3);
+
+    const choices = [correctTeam, ...wrongTeams]
+      .sort(() => 0.5 - Math.random())
+      .map((team) => team.name);
+
+    const answerIndex = choices.indexOf(correctTeam.name);
+
+    return {
+      svgUrl: correctTeam.crest,
+      choices,
+      answerIndex,
+    };
   }
 
   private onTimeUp() {

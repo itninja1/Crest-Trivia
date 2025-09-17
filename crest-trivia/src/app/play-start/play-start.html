@@ -1,9 +1,10 @@
+<app-topbar [home]="true" [text]="pageTitle"></app-topbar>
 <div class="pageComponents">
   <div class="timerScoreView">
     <div class="timer">Time: {{ secondsLeft }}s</div>
     <div class="score">Score: {{ score }}</div>
   </div>
-  <app-image-choice-guess 
+  <app-image-choice-guess
     *ngIf="question"
     [question]="question"
     (answered)="onAnswered($event)"

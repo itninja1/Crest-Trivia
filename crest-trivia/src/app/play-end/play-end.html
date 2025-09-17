@@ -1,3 +1,4 @@
+<app-topbar [home]="true" [text]="pageTitle"></app-topbar>
 <div class="mainComponent">
   <div class="timesUp">
     <div class="timesText">TIMES UP!!</div>
@@ -8,9 +9,14 @@
       </div>
       <div class="nameRow">
         <span class="label">Name:</span>
-        <input type="text" class="nameInput" value="sampleuser" />
+        <input type="text" class="nameInput" [(ngModel)]="name" />
       </div>
-      <button class="okBtn">OK</button>
+      <!-- <button class="okBtn" (click)="onOkClick()" *ngIf="!isOkButtonDisabled">OK</button> -->
+      <ng-template [ngIf]="!isOkButtonDisabled"
+        ><button class="okBtn" (click)="onOkClick()" *ngIf="!isOkButtonDisabled">
+          OK
+        </button></ng-template
+      >
     </div>
   </div>
   <button class="playAgain" (click)="onPlayClick()">PLAY AGAIN</button>

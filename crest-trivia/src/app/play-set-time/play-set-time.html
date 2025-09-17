@@ -1,3 +1,4 @@
+<app-topbar [home]="true" [text]="pageTitle"></app-topbar>
 <div class="mainComponent">
   <button class="startBtn" (click)="onStartGame()">START</button>
   <div class="timer">
@@ -31,7 +32,7 @@
         font-size: 25px;
       "
     >
-      PREMIER LEAGUE
+      {{ leagueId }}
     </div>
     <div class="settingsIcon">
       <svg
