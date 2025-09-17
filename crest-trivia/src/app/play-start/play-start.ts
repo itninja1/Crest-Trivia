@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-import { initializeTeamsData, getCachedTeams } from '../services/game-logic';
+import { initializeTeamsData, getCachedTeams } from '../services/game.service';
 import { Topbar } from '../topbar/topbar';
 import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
 import { CommonModule } from '@angular/common';
