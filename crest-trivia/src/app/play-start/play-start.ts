@@ -1,8 +1,9 @@
 import { Component, Input, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-import { GuessQuestion } from '../models/guess-question.model';
+//import { GuessQuestion } from '../models/guess-question.model';
 import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
 import { CommonModule } from '@angular/common';
+import { GuessQuestion } from '../../interfaces/guess-question';
 
 @Component({
   selector: 'app-play-start',

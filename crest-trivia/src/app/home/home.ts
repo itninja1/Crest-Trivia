@@ -11,7 +11,15 @@ import { Topbar } from '../topbar/topbar';
 export class Home {
   constructor(private router: Router) {}
 
-  onPlayButton() {
+  onPlayButton(): void {
     this.router.navigate(['/play-set-time']);
+  }
+
+  onSettingsButton(): void {
+    this.router.navigate(['settings'])
+  }
+
+  onScoresButton(): void {
+    this.router.navigate(['scores'])
   }
 }

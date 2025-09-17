@@ -1,0 +1,9 @@
+<app-topbar [home]="true" imgSrc="assets/trophy.svg"></app-topbar>
+<div class="scoresContainer">
+    <ng-container *ngFor="let score of scores">
+        <div class="score">
+            <div class="scoreName">{{score.name}}</div>
+            <div class="scorePoints">{{score.points}}</div>
+        </div>
+    </ng-container>
+</div>

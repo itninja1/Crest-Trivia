@@ -1,0 +1,20 @@
+<app-topbar [home]="true" imgSrc="assets/settings.svg"></app-topbar>
+<div class="settingsContainer">
+    <form class="settingsForm" [formGroup]="settingsForm" (ngSubmit)="onSubmit()">
+        <div class="setting chooseComp">
+            <label for="comps">Competitions: </label>
+            <select name="comps" id="comps" formControlName="competition">
+                <option *ngFor="let comp of competitionOptions" [ngValue]="comp">{{comp.name}}</option>
+            </select>
+        </div>
+        <div class="setting sfx">
+            <label for="sfx">SFX: </label>
+            <input type="range" min="1" max="100" name="sfx" formControlName="sfx">
+        </div>
+        <div class="setting music">
+            <label for="sfx">Music: </label>
+            <input type="range" min="1" max="100" name="music" formControlName="music">
+        </div>
+        <button class="save" type="submit">Save</button>
+    </form>
+</div>

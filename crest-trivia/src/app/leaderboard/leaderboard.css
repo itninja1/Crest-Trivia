@@ -1,0 +1,24 @@
+.scoresContainer{
+    width: 60vw;
+    height: 40vw;
+    align-self: center;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score{
+    box-sizing: border-box;
+    padding: 5%;
+    width: 100%;
+    height: 20%;
+    border: solid black 2px;
+    background-color: lightgreen;
+    font-size: 3em;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
