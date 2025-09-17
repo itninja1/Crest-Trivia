@@ -4,6 +4,7 @@ import { TriviaService } from '../services/trivia.service';
 import Settings from '../../interfaces/settings';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-settings',
@@ -12,7 +13,7 @@ import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
   styleUrl: './settings.css'
 })
 export class SettingsPage {
-  constructor(private triviaService: TriviaService){}
+  constructor(private triviaService: TriviaService, private soundService: SoundService){}
   currentSettings: Settings = {competition: {code: "ALL", name: "All Leagues"}, sfx: 100, music: 100}
   competitionOptions: CompetitionOption[] = [{code: "ALL", name:"All Leagues"}]
 
@@ -33,7 +34,7 @@ export class SettingsPage {
     let newComp = this.settingsForm.controls['competition'].value
     let newSFX = this.settingsForm.controls['sfx'].value
     let newMusic = this.settingsForm.controls['music'].value
-    if(newComp && newMusic && newSFX){
+    if(newComp != undefined && newMusic != undefined && newSFX != undefined){
       let newSettings: Settings = {
         competition: newComp,
         sfx: newSFX,
@@ -44,6 +45,7 @@ export class SettingsPage {
       }
       this.triviaService.updateSettings(newSettings)
     }
+    this.soundService.playClicked()
   }
 
 }

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { updateScore, getName } from '../services/trivia.service';
 import { Topbar } from '../topbar/topbar';
 import { CommonModule, NgIf } from '@angular/common';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-play-end',
@@ -17,7 +18,7 @@ export class PlayEnd implements OnInit {
   isOkButtonDisabled: boolean = false;
   pageTitle: string = 'Game Over';
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
+  constructor(private router: Router, private route: ActivatedRoute, private soundService: SoundService) {}
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
@@ -28,10 +29,12 @@ export class PlayEnd implements OnInit {
   }
 
   onPlayClick() {
+    this.soundService.playClicked();
     this.router.navigate(['/play-set-time']);
   }
 
   onOkClick() {
+    this.soundService.playClicked();
     if (this.name.trim() && !this.isOkButtonDisabled) {
       updateScore(this.name.trim(), this.score);
       this.isOkButtonDisabled = true;

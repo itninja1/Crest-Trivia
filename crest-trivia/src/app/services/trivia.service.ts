@@ -30,7 +30,7 @@ export class TriviaService {
   private highscoresSource = new BehaviorSubject<Score[]>(this.initializeScores());
   highscores = this.highscoresSource.asObservable();
 
-  private soundActiveSource = new BehaviorSubject<boolean>(true);
+  private soundActiveSource = new BehaviorSubject<boolean>(this.initializeSound());
   soundActive = this.soundActiveSource.asObservable();
 
   private competitionOptionSource = new BehaviorSubject<CompetitionOption[]>(COMPETITION_OPTIONS);
@@ -50,14 +50,19 @@ export class TriviaService {
           },
 
           sfx: 100,
-          music: 100,
+          music: 50,
           name: '',
         };
   }
 
   private initializeScores(): Score[] {
-    let scores = localStorage.getItem('highscores');
+    const scores = localStorage.getItem('highscores');
     return scores ? JSON.parse(scores) : [];
+  }
+
+  private initializeSound(): boolean {
+    const sound = localStorage.getItem('soundActive');
+    return sound ? JSON.parse(sound) : true;
   }
 
   updateSettings(settings: Settings) {
@@ -93,6 +98,7 @@ export class TriviaService {
 
   toggleSound() {
     this.soundActiveSource.next(!this.soundActiveSource.getValue());
+    localStorage.setItem('soundActive', JSON.stringify(this.soundActiveSource.getValue()))
   }
 }
 
