@@ -1,5 +1,4 @@
-import { getLeague } from './trivia.service';
-
+import { getLeague } from '../services/trivia.service';
 
 let cachedTeams: any[] = [];
 let currentLeagueId: string = '';

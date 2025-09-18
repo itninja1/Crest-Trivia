@@ -1,12 +1,12 @@
 import { Component, Input, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-import { initializeTeamsData, getCachedTeams } from '../services/game.service';
+import { initializeTeamsData, getCachedTeams } from '../utils/game-data.util';
 import { Topbar } from '../topbar/topbar';
 import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
 import { CommonModule } from '@angular/common';
 import { GuessQuestion } from '../../interfaces/guess-question';
 import { SoundService } from '../services/sound.service';
-
+import { ScoreService } from '../services/score.service';
 
 @Component({
   selector: 'app-play-start',
@@ -23,15 +23,18 @@ export class PlayStart implements OnInit, OnDestroy {
   private timerId?: any;
   pageTitle: string = 'PLAY';
   secondsElapsed: number = 0;
+  destroyed: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private soundService: SoundService
+    private soundService: SoundService,
+    private scoreService: ScoreService
   ) {}
 
   ngOnInit() {
+    this.scoreService.setScore(0);
     this.route.queryParams.subscribe(async (params) => {
       this.timer = +params['timer'] || 60;
       this.secondsLeft = this.timer;
@@ -43,6 +46,7 @@ export class PlayStart implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.destroyed = true;
     if (this.timerId) {
       clearInterval(this.timerId);
     }
@@ -118,8 +122,8 @@ export class PlayStart implements OnInit, OnDestroy {
   }
 
   private onTimeUp() {
-    this.router.navigate(['/play-end'], {
-      queryParams: { score: this.score },
-    });
+    if (this.destroyed) return;
+    this.scoreService.setScore(this.score);
+    this.router.navigate(['/play-end']);
   }
 }

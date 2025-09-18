@@ -3,8 +3,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TriviaService } from '../services/trivia.service';
 import { Topbar } from '../topbar/topbar';
-import { CommonModule, NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { SoundService } from '../services/sound.service';
+import { ScoreService } from '../services/score.service';
 
 @Component({
   selector: 'app-play-end',
@@ -18,12 +19,17 @@ export class PlayEnd implements OnInit {
   isOkButtonDisabled: boolean = false;
   pageTitle: string = 'Game Over';
 
-  constructor(private router: Router, private route: ActivatedRoute, private triviaService: TriviaService,
-     private soundService: SoundService) {}
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private triviaService: TriviaService,
+    private soundService: SoundService,
+    private scoreService: ScoreService
+  ) {}
 
   ngOnInit() {
+    this.score = this.scoreService.getScore();
     this.route.queryParams.subscribe((params) => {
-      this.score = +params['score'] || 0;
       this.name = this.triviaService.getLastUsedName();
       this.isOkButtonDisabled = false;
     });
@@ -37,7 +43,7 @@ export class PlayEnd implements OnInit {
   onOkClick() {
     this.soundService.playClicked();
     if (this.name.trim() && !this.isOkButtonDisabled) {
-      this.triviaService.updateScores({name: this.name.trim(), points: this.score})
+      this.triviaService.updateScores({ name: this.name.trim(), points: this.score });
       this.isOkButtonDisabled = true;
     }
   }
