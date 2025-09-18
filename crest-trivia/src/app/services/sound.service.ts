@@ -12,7 +12,7 @@ export class SoundService {
     private sfxVolume: number = 100;
     private sounds: Record<string, Howl> = {}
     constructor(private triviaService: TriviaService){
-        this.sounds['music'] = new Howl({src: ['/assets/music.mp3'], volume: this.musicVolume/200, loop:true})
+        this.sounds['music'] = new Howl({src: ['/assets/music.mp3'], volume: this.musicVolume/250, loop:true})
         this.sounds['click'] = new Howl({src: ['/assets/click.mp3'], volume: this.sfxVolume/100})
         this.sounds['correct'] = new Howl({src: ['/assets/correct.mp3'], volume: this.sfxVolume/100})
         this.sounds['wrong'] = new Howl({src: ['/assets/wrong.mp3'], volume: this.sfxVolume/100})

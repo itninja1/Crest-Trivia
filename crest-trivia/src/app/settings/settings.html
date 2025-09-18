@@ -7,13 +7,13 @@
                 <option *ngFor="let comp of competitionOptions" [ngValue]="comp">{{comp.name}}</option>
             </select>
         </div>
-        <div class="setting sfx">
+        <div class="setting slider">
             <label for="sfx">SFX: </label>
-            <input type="range" min="0" max="100" name="sfx" formControlName="sfx">
+            <input name="sfx" type="range" min="0" max="100" name="sfx" formControlName="sfx">
         </div>
-        <div class="setting music">
-            <label for="sfx">Music: </label>
-            <input type="range" min="0" max="100" name="music" formControlName="music">
+        <div class="setting slider">
+            <label for="music">Music: </label>
+            <input name="music" type="range" min="0" max="100" name="music" formControlName="music">
         </div>
     </form>
 </div>

@@ -3,7 +3,7 @@
     height: 60vh;
     align-self: center;
     justify-self: center;
-    font-size: 3em;
+    font-size: min(3vw, 5vh);
 }
 
 .settingsForm{
@@ -16,7 +16,7 @@
 }
 
 .setting{
-    height: 15%
+    height: 15%;
 }
 
 .save{
@@ -29,4 +29,15 @@
     overflow: scroll;
     background-color: lightgreen;
 }
+
+.slider{
+    width: 40vw;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.slider input{
+    width: 60%;
+}
+
 
