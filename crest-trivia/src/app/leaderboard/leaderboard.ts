@@ -17,4 +17,8 @@ export class Leaderboard {
   ngOnInit(): void{
     this.triviaService.highscores.subscribe(highscores => this.scores = highscores);
   }
+
+  onReset(): void{
+    this.triviaService.resetScores();
+  }
 }

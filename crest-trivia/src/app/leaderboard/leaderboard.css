@@ -1,6 +1,6 @@
 .scoresContainer{
     width: 60vw;
-    height: 50vh;
+    height: 60vh;
     align-self: center;
     justify-self: center;
     display: flex;
@@ -21,4 +21,16 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+}
+
+.resetBtn{
+    display: flex;
+    background-color: green;
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+    cursor: pointer;
+    font-size: 3.5vw;
+    margin: 5%;
 }

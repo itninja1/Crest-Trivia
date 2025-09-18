@@ -85,6 +85,11 @@ export class TriviaService {
     this.saveLastUsedName(score.name);
   }
 
+  resetScores() {
+    localStorage.setItem('highscores', JSON.stringify([]));
+    this.highscoresSource.next([]);
+  }
+
   saveLastUsedName(name: string) {
     this.updateSettings({ ...this.settingsSource.getValue(), name: name });
   }

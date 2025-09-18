@@ -6,4 +6,5 @@
             <div class="scorePoints">{{score.points}}</div>
         </div>
     </ng-container>
+    <button  *ngIf="scores.length > 0" class="resetBtn"  (click)="onReset()">Reset</button>
 </div>
