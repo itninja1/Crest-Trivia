@@ -5,6 +5,7 @@ import { Topbar } from '../topbar/topbar';
 import { ImageChoiceGuess } from '../component/image-choice-guess/image-choice-guess';
 import { CommonModule } from '@angular/common';
 import { GuessQuestion } from '../../interfaces/guess-question';
+import { SoundService } from '../services/sound.service';
 
 
 @Component({
@@ -26,7 +27,8 @@ export class PlayStart implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private soundService: SoundService
   ) {}
 
   ngOnInit() {
@@ -48,7 +50,12 @@ export class PlayStart implements OnInit, OnDestroy {
 
   onAnswered(e: { correct: boolean; selectedIndex: number }) {
     let scoreWElapsed = 20 * this.secondsElapsed;
-    if (e.correct) this.score += 160 - (scoreWElapsed < 140 ? scoreWElapsed : 140);
+    if (e.correct) {
+      this.score += 160 - (scoreWElapsed < 140 ? scoreWElapsed : 140);
+      this.soundService.playCorrect();
+    } else {
+      this.soundService.playWrong();
+    }
     setTimeout(() => this.loadNext(), 520);
   }
   private loadNext() {
