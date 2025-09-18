@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { TimeButton } from '../component/time-button/time-button';
 import { Topbar } from '../topbar/topbar';
-import { getLeagueNameFromId } from '../services/trivia.service';
+import { TriviaService } from '../services/trivia.service';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-play-set-time',
@@ -12,25 +13,28 @@ import { getLeagueNameFromId } from '../services/trivia.service';
 })
 export class PlaySetTime {
   selectedTime: number = 15;
-  leagueId: string = '';
+  leagueName: string = '';
   pageTitle: string = 'PLAY';
-  constructor(private router: Router) {}
+  constructor(private router: Router, private soundService: SoundService, private triviaService: TriviaService) {}
 
   ngOnInit() {
-    this.leagueId = getLeagueNameFromId();
+    this.leagueName = this.triviaService.getLeagueName();
   }
 
   onStartGame() {
+    this.soundService.playClicked();
     console.log(`Game started at timer ${this.selectedTime}`);
     this.router.navigate(['/play-start'], {
       queryParams: { timer: this.selectedTime },
     });
   }
   onTimeSelected(time: number) {
+    this.soundService.playClicked();
     this.selectedTime = time;
   }
 
   onSettingsClick() {
+    this.soundService.playClicked();
     this.router.navigate(['/settings']);
   }
 }

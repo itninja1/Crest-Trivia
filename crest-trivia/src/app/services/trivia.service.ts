@@ -30,7 +30,7 @@ export class TriviaService {
   private highscoresSource = new BehaviorSubject<Score[]>(this.initializeScores());
   highscores = this.highscoresSource.asObservable();
 
-  private soundActiveSource = new BehaviorSubject<boolean>(true);
+  private soundActiveSource = new BehaviorSubject<boolean>(this.initializeSound());
   soundActive = this.soundActiveSource.asObservable();
 
   private competitionOptionSource = new BehaviorSubject<CompetitionOption[]>(COMPETITION_OPTIONS);
@@ -50,14 +50,19 @@ export class TriviaService {
           },
 
           sfx: 100,
-          music: 100,
+          music: 50,
           name: '',
         };
   }
 
   private initializeScores(): Score[] {
-    let scores = localStorage.getItem('highscores');
+    const scores = localStorage.getItem('highscores');
     return scores ? JSON.parse(scores) : [];
+  }
+
+  private initializeSound(): boolean {
+    const sound = localStorage.getItem('soundActive');
+    return sound ? JSON.parse(sound) : true;
   }
 
   updateSettings(settings: Settings) {
@@ -81,18 +86,20 @@ export class TriviaService {
   }
 
   saveLastUsedName(name: string) {
-    let currSettings = this.settingsSource.getValue();
-    let newSettings = { ...currSettings, name: name };
-    this.updateSettings(newSettings);
+    this.updateSettings({ ...this.settingsSource.getValue(), name: name });
   }
 
   getLastUsedName(): string {
-    let currSettings = this.settingsSource.getValue();
-    return currSettings.name || '';
+    return this.settingsSource.getValue().name || '';
+  }
+
+  getLeagueName(): string {
+    return this.settingsSource.getValue().competition.name
   }
 
   toggleSound() {
     this.soundActiveSource.next(!this.soundActiveSource.getValue());
+    localStorage.setItem('soundActive', JSON.stringify(this.soundActiveSource.getValue()))
   }
 }
 
@@ -106,29 +113,3 @@ export function getLeague() {
   return 'PL';
 }
 
-export function getName() {
-  let settings = localStorage.getItem('settings');
-  if (settings) {
-    const parsedSettings = JSON.parse(settings);
-    return parsedSettings.name;
-  }
-  return '';
-}
-
-export function updateScore(name: string, points: number) {
-  const score: Score = { name, points };
-  const service = new TriviaService(null as any);
-  service.updateScores(score);
-}
-
-export function getLeagueNameFromId(): string {
-  let settings = localStorage.getItem('settings');
-  if (settings) {
-    const parsedSettings = JSON.parse(settings);
-    const competitionCode = parsedSettings.competition?.code || parsedSettings.competition;
-
-    const competition = COMPETITION_OPTIONS.find((comp) => comp.code === competitionCode);
-    return competition ? competition.name : 'UNKNOWN LEAGUE';
-  }
-  return 'Premier League';
-}

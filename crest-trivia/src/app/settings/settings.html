@@ -1,6 +1,6 @@
 <app-topbar [home]="true" imgSrc="assets/settings.svg"></app-topbar>
 <div class="settingsContainer">
-    <form class="settingsForm" [formGroup]="settingsForm" (ngSubmit)="onSubmit()">
+    <form class="settingsForm" [formGroup]="settingsForm">
         <div class="setting chooseComp">
             <label for="comps">Competitions: </label>
             <select name="comps" id="comps" formControlName="competition">
@@ -9,12 +9,11 @@
         </div>
         <div class="setting sfx">
             <label for="sfx">SFX: </label>
-            <input type="range" min="1" max="100" name="sfx" formControlName="sfx">
+            <input type="range" min="0" max="100" name="sfx" formControlName="sfx">
         </div>
         <div class="setting music">
             <label for="sfx">Music: </label>
-            <input type="range" min="1" max="100" name="music" formControlName="music">
+            <input type="range" min="0" max="100" name="music" formControlName="music">
         </div>
-        <button class="save" type="submit">Save</button>
     </form>
 </div>
