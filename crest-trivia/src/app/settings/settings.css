@@ -3,7 +3,7 @@
     height: 60vh;
     align-self: center;
     justify-self: center;
-    font-size: 3em;
+    font-size: min(3vw, 5vh);
 }
 
 .settingsForm{
