@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import Score from '../../interfaces/score';
 
 const COMPETITION_OPTIONS = [
-  { code: 'ALL', name: 'All Leagues' },
+  { code: 'ALL', name: 'Top 5 Leagues' },
   { code: 'WC', name: 'World Cup' },
   { code: 'CL', name: 'UEFA Champions League' },
   { code: 'BL1', name: 'Bundesliga' },

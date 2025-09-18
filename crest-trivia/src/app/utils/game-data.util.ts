@@ -31,7 +31,7 @@ async function getAllLeagueTeams(id: string) {
 
   try {
     if (id === 'ALL') {
-      const competitionIds = ['PL', 'CL', 'SA', 'FL1', 'BSA']; //5 For now due to api limiting of 10 per minute
+      const competitionIds = ['PL', 'BL1', 'SA', 'FL1', 'PD']; //5 For now due to api limiting of 10 per minute
       const allTeams = [];
 
       for (const competitionId of competitionIds) {
