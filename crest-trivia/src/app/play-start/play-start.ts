@@ -53,7 +53,7 @@ export class PlayStart implements OnInit, OnDestroy {
   }
 
   onAnswered(e: { correct: boolean; selectedIndex: number }) {
-    let scoreWElapsed = 20 * this.secondsElapsed;
+    let scoreWElapsed = (20 * this.secondsElapsed) * (60/this.timer);
     if (e.correct) {
       this.score += 160 - (scoreWElapsed < 140 ? scoreWElapsed : 140);
       this.soundService.playCorrect();
