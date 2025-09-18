@@ -1,6 +1,6 @@
 .scoresContainer{
     width: 60vw;
-    height: 40vw;
+    height: 50vh;
     align-self: center;
     justify-self: center;
     display: flex;
@@ -15,7 +15,7 @@
     height: 20%;
     border: solid black 2px;
     background-color: lightgreen;
-    font-size: 3em;
+    font-size: 2.5em;
     overflow: hidden;
     display: flex;
     flex-direction: row;

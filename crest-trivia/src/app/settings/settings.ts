@@ -25,27 +25,35 @@ export class SettingsPage {
   ngOnInit(): void {
     this.triviaService.settings.subscribe(settings => this.currentSettings = settings)
     this.triviaService.competitionOptions.subscribe(options => this.competitionOptions = options)
-    this.settingsForm.controls['competition'].setValue(this.competitionOptions.find(c => c.code === this.currentSettings.competition.code))
-    this.settingsForm.controls['sfx'].setValue(this.currentSettings.sfx)
-    this.settingsForm.controls['music'].setValue(this.currentSettings.music)
-  }
 
-  onSubmit(): void {
-    let newComp = this.settingsForm.controls['competition'].value
-    let newSFX = this.settingsForm.controls['sfx'].value
-    let newMusic = this.settingsForm.controls['music'].value
-    if(newComp != undefined && newMusic != undefined && newSFX != undefined){
-      let newSettings: Settings = {
-        competition: newComp,
-        sfx: newSFX,
-        music: newMusic
+    this.settingsForm.controls['competition'].setValue(this.competitionOptions.find(c => c.code === this.currentSettings.competition.code))
+    this.settingsForm.controls['competition'].valueChanges.subscribe(newComp => {
+      if(newComp){
+        this.triviaService.updateSettings({
+        ...this.currentSettings, competition: newComp
+       });
+       this.soundService.playClicked();
       }
-      if(this.currentSettings.name){
-        newSettings.name = this.currentSettings.name
+    })
+
+    this.settingsForm.controls['sfx'].setValue(this.currentSettings.sfx)
+    this.settingsForm.controls['sfx'].valueChanges.subscribe(newSFX => {
+      if(newSFX){
+        this.triviaService.updateSettings({
+        ...this.currentSettings, sfx: newSFX
+       });
       }
-      this.triviaService.updateSettings(newSettings)
-    }
-    this.soundService.playClicked()
+    })
+
+    this.settingsForm.controls['music'].setValue(this.currentSettings.music)
+    this.settingsForm.controls['music'].valueChanges.subscribe(newMusic => {
+      if(newMusic){
+        this.triviaService.updateSettings({
+        ...this.currentSettings, music: newMusic
+       });
+      }
+    })
+    
   }
 
 }
