@@ -85,6 +85,7 @@ export class TriviaService {
     this.saveLastUsedName(score.name);
   }
 
+
   saveLastUsedName(name: string) {
     this.updateSettings({ ...this.settingsSource.getValue(), name: name });
   }
